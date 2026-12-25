@@ -1,7 +1,7 @@
-@font-face { font-family: "Hand"; src: url(fonts/LongCang.woff2?v=3fbb7bc03d) format("woff2"); font-display: swap; }
-@font-face { font-family: "Body"; src: url(fonts/WenKai.woff2?v=3fbb7bc03d) format("woff2"); font-display: swap; }
-@font-face { font-family: "Cute"; src: url(fonts/KuaiLe.woff2?v=3fbb7bc03d) format("woff2"); font-display: swap; }
-@font-face { font-family: "En"; src: url(fonts/Caveat.woff2?v=3fbb7bc03d) format("woff2"); font-display: swap; }
+@font-face { font-family: "Hand"; src: url(fonts/LongCang.woff2?v=c68db4f46e) format("woff2"); font-display: swap; }
+@font-face { font-family: "Body"; src: url(fonts/WenKai.woff2?v=c68db4f46e) format("woff2"); font-display: swap; }
+@font-face { font-family: "Cute"; src: url(fonts/KuaiLe.woff2?v=c68db4f46e) format("woff2"); font-display: swap; }
+@font-face { font-family: "En"; src: url(fonts/Caveat.woff2?v=c68db4f46e) format("woff2"); font-display: swap; }
 
 :root {
   --ink: #5c4a3c; --ink-soft: #8c7a6a;
