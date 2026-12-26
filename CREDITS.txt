@@ -1,0 +1,6 @@
+插画来源 / Illustration credits
+
+- ill-01 ~ ill-03：用 FLUX.1-schnell 生成的水彩插画。
+- ill-04 ~ ill-12：Microsoft Fluent Emoji（3D），https://github.com/microsoft/fluentui-emoji
+  MIT License, Copyright (c) Microsoft Corporation.
+  已加白边做成贴纸。
