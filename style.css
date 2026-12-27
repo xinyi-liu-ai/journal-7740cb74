@@ -1,7 +1,7 @@
-@font-face { font-family: "Hand"; src: url(fonts/LongCang.woff2?v=500735c2e1) format("woff2"); font-display: swap; }
-@font-face { font-family: "Body"; src: url(fonts/WenKai.woff2?v=500735c2e1) format("woff2"); font-display: swap; }
-@font-face { font-family: "Cute"; src: url(fonts/KuaiLe.woff2?v=500735c2e1) format("woff2"); font-display: swap; }
-@font-face { font-family: "En"; src: url(fonts/Caveat.woff2?v=500735c2e1) format("woff2"); font-display: swap; }
+@font-face { font-family: "Hand"; src: url(fonts/LongCang.woff2?v=3b4d57f1a0) format("woff2"); font-display: swap; }
+@font-face { font-family: "Body"; src: url(fonts/WenKai.woff2?v=3b4d57f1a0) format("woff2"); font-display: swap; }
+@font-face { font-family: "Cute"; src: url(fonts/KuaiLe.woff2?v=3b4d57f1a0) format("woff2"); font-display: swap; }
+@font-face { font-family: "En"; src: url(fonts/Caveat.woff2?v=3b4d57f1a0) format("woff2"); font-display: swap; }
 
 :root {
   --ink: #5c4a3c; --ink-soft: #8c7a6a;
@@ -30,16 +30,21 @@ body::before {
 .f-cute { font-family: var(--f-cute); } .f-en { font-family: var(--f-en); }
 #fonts-preload { position: absolute; left: -999px; top: 0; opacity: 0; }
 
-#stage { touch-action: none; position: fixed; inset: 0 0 64px 0; display: flex; align-items: center; justify-content: center; perspective: 2400px; }
+#stage { touch-action: none; position: fixed; inset: 0 0 calc(64px + env(safe-area-inset-bottom)) 0; display: flex; align-items: center; justify-content: center; perspective: 2400px; }
 #scaler { transform-origin: center center; }
 #book { position: relative; width: 880px; height: 620px; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,.7,.3,1); }
 #book.single { width: 440px; }
 
 .leaf { position: absolute; top: 0; left: 440px; width: 440px; height: 620px; transform-origin: left center;
   transform-style: preserve-3d; transition: transform .9s cubic-bezier(.45,.05,.25,1); }
-#book.single .leaf { left: 0; transition: transform .75s cubic-bezier(.45,.05,.25,1), opacity .75s ease; }
 .leaf.flipped { transform: rotateY(-180deg); }
-#book.single .leaf.flipped { opacity: 0; pointer-events: none; }
+/* 手机单页：不用 3D（手机浏览器 3D 下不认层级，下一页会透上来），改成平面淡入淡出 */
+#book.single, #book.single .leaf { transform-style: flat; }
+#book.single .leaf { left: 0; transition: transform .38s ease, opacity .38s ease; }
+#book.single .leaf.flipped { transform: translateX(-24px); opacity: 0; pointer-events: none; }
+#book.single .leaf.ahead { transform: translateX(24px); opacity: 0; pointer-events: none; }
+#book.single .leaf.away { visibility: hidden; }
+#book.single .face.back { display: none; }
 .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
 .face.back { transform: rotateY(180deg); }
 
@@ -148,7 +153,7 @@ body::before {
 .coupon.is-used .r { opacity: .55; }
 
 /* nav */
-#nav { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 10px 6px; }
+#nav { position: fixed; left: 0; right: 0; bottom: 0; height: calc(64px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom) !important; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 10px 6px; }
 #nav button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,251,242,.85); color: var(--deep); font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 2px 6px rgba(60,40,20,.18); flex: none; }
 #nav button:disabled { opacity: .35; cursor: default; }
 #tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; max-width: calc(100vw - 120px); padding: 4px 2px; }
@@ -206,3 +211,19 @@ body.print, body.print * { -webkit-print-color-adjust: exact; print-color-adjust
 
 /* 水彩插画贴纸 */
 .ill { position: absolute; height: auto; pointer-events: none; z-index: 3; filter: drop-shadow(0 1.5px 2px rgba(120, 92, 60, .28)); }
+
+/* 目录按钮 + 目录面板 */
+#nav #tocBtn { width: auto; border-radius: 20px; padding: 0 16px; font-family: var(--f-cute); font-size: 18px; white-space: nowrap; }
+#tocBtn #pageNo { font-family: var(--f-en); font-size: 16px; color: var(--ink-soft); margin-left: 4px; }
+#book.single ~ #nav #tabs, body.single #tabs { display: none; }
+body.single #nav { gap: 18px; }
+#toc { position: fixed; inset: 0; z-index: 90; background: rgba(246,238,224,.9); display: flex; align-items: center; justify-content: center; padding: 16px; }
+#toc[hidden] { display: none; }
+.toc-card { width: min(520px, 100%); max-height: calc(100% - 20px); display: flex; flex-direction: column; background: #fffaf1; border-radius: 16px; box-shadow: 0 10px 30px rgba(60,40,20,.2); overflow: hidden; }
+.toc-h { position: relative; padding: 16px 20px 10px; font-family: var(--f-cute); font-size: 24px; color: var(--deep); }
+.toc-x { position: absolute; right: 12px; top: 10px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; font-size: 26px; color: var(--ink-soft); cursor: pointer; }
+.toc-list { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 12px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.toc-list button { display: flex; align-items: baseline; gap: 8px; text-align: left; border: 0; border-radius: 10px; padding: 9px 12px; background: #f6eedf; font-family: var(--f-hand); font-size: 18px; color: var(--ink); cursor: pointer; }
+.toc-list button .n { font-family: var(--f-en); font-size: 15px; color: var(--ink-soft); min-width: 20px; }
+.toc-list button.on { background: var(--deep); color: #fff7ea; }
+.toc-list button.on .n { color: #e9dcc4; }
